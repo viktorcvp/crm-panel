@@ -58,11 +58,11 @@ export default function Sidebar() {
             className="w-9 h-9 rounded-full flex items-center justify-center text-white font-medium text-sm"
             style={{ background: 'linear-gradient(135deg, var(--red-500), var(--orange-500))' }}
           >
-            JD
+            ВС
           </div>
           <div className="flex-1">
-            <p className="text-xs font-medium" style={{ color: 'var(--text-heading)' }}>John Doe</p>
-            <p className="text-[10px]" style={{ color: 'var(--text-disabled)' }}>Admin</p>
+            <p className="text-xs font-medium" style={{ color: 'var(--text-heading)' }}>Виктор Савицкий</p>
+            <p className="text-[10px]" style={{ color: 'var(--text-disabled)' }}>Администратор</p>
           </div>
         </div>
       </div>
