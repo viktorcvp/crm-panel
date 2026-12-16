@@ -10,11 +10,11 @@ interface Customer {
 }
 
 const initialCustomers: Customer[] = [
-  { id: 1, name: 'Alyvia Kelley', status: 'Approved', email: 'a.kelley@gmail.com', dob: '1978-06-18' },
-  { id: 2, name: 'Jaiden Nixon', status: 'Approved', email: 'jaiden.n@gmail.com', dob: '1963-09-30' },
+  { id: 1, name: 'viktor savitski', status: 'Approved', email: 'dffggg2013@yandex.by', dob: '1978-06-18' },
+  { id: 2, name: 'Jai xon', status: 'Approved', email: 'jai.n@gmail.com', dob: '1963-09-30' },
   { id: 3, name: 'Ace Foley', status: 'Blocked', email: 'ace.fo@yahoo.com', dob: '1985-12-09' },
   { id: 4, name: 'Nikolai Schmidt', status: 'Rejected', email: 'nikolai.schmidt1964@outlook.com', dob: '1956-03-22' },
-  { id: 5, name: 'Clayton Charles', status: 'Approved', email: 'me@clayton.com', dob: '1971-10-14' },
+  { id: 5, name: 'Clayton vik', status: 'Approved', email: 'me@clayton.com', dob: '1971-10-14' },
 ];
 
 export default function Users() {
