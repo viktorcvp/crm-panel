@@ -1,6 +1,6 @@
-import React from 'react'
+
 import { Link, useLocation } from 'react-router-dom'
-import { LayoutDashboard, Users, BarChart2, FileText, Settings } from 'lucide-react'
+import { LayoutDashboard, Users, BarChart2, FileText, Settings, X } from 'lucide-react'
 
 const navItems = [
   { label: 'Dashboard', path: '/', icon: LayoutDashboard },
@@ -10,14 +10,33 @@ const navItems = [
   { label: 'Settings', path: '/settings', icon: Settings },
 ]
 
-export default function Sidebar() {
+interface SidebarProps {
+  mobileOpen: boolean
+  onClose: () => void
+}
+
+export default function Sidebar({ mobileOpen, onClose }: SidebarProps) {
   const location = useLocation()
 
   return (
     <aside
-      className="w-64 flex flex-col py-6 px-4 gap-1"
+      className={`
+        fixed inset-y-0 left-0 z-40 w-64 flex flex-col py-6 px-4 gap-1
+        transform transition-transform duration-200 ease-in-out
+        md:static md:translate-x-0
+        ${mobileOpen ? 'translate-x-0' : '-translate-x-full'}
+      `}
       style={{ backgroundColor: 'var(--neutral-100)' }}
     >
+      {/* Кнопка закрытия — только на мобилке */}
+      <button
+        onClick={onClose}
+        className="absolute top-4 right-4 p-2 rounded-lg hover:bg-black/5 md:hidden"
+        aria-label="Закрыть меню"
+      >
+        <X size={20} style={{ color: 'var(--text-normal)' }} />
+      </button>
+
       <div className="flex items-center gap-2 px-2 pb-6">
         <div
           className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold text-lg"
@@ -29,6 +48,7 @@ export default function Sidebar() {
           Admin Panel
         </span>
       </div>
+
       <nav className="flex flex-col gap-1">
         {navItems.map((item) => {
           const Icon = item.icon
@@ -37,9 +57,9 @@ export default function Sidebar() {
             <Link
               key={item.label}
               to={item.path}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                isActive ? 'text-white shadow-sm' : 'hover:bg-black/5'
-              }`}
+              onClick={onClose}
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${isActive ? 'text-white shadow-sm' : 'hover:bg-black/5'
+                }`}
               style={{
                 backgroundColor: isActive ? 'var(--functional-primary-normal)' : 'transparent',
                 color: isActive ? 'var(--text-button)' : 'var(--text-normal)',
@@ -52,6 +72,7 @@ export default function Sidebar() {
           )
         })}
       </nav>
+
       <div className="mt-auto px-3 py-3 rounded-xl" style={{ backgroundColor: 'var(--neutral-200)' }}>
         <div className="flex items-center gap-2">
           <div

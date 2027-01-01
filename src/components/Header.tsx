@@ -1,5 +1,4 @@
-import React from 'react'
-import { Download, Bell, Search } from 'lucide-react'
+import { Download, Bell, Search, Menu } from 'lucide-react'
 
 const customers = [
   { id: 1, name: 'Alyvia Kelley', status: 'Approved', email: 'a.kelley@gmail.com', dob: '1978-06-18' },
@@ -24,25 +23,42 @@ function exportCSV() {
   URL.revokeObjectURL(url)
 }
 
-export default function Header() {
+interface HeaderProps {
+  onMenuClick: () => void
+}
+
+export default function Header({ onMenuClick }: HeaderProps) {
   return (
     <header
-      className="h-16 flex items-center justify-between px-6 border-b"
+      className="h-16 flex items-center justify-between px-4 md:px-6 border-b gap-2"
       style={{
         backgroundColor: 'var(--neutral-100)',
         borderColor: 'var(--neutral-200)',
       }}
     >
-      <div>
-        <h1 className="text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>
-          Dashboard
-        </h1>
-        <p className="text-xs" style={{ color: 'var(--text-disabled)' }}>
-          Overview of your admin panel
-        </p>
+      <div className="flex items-center gap-3 min-w-0">
+        {/* Гамбургер — только на мобилке */}
+        <button
+          onClick={onMenuClick}
+          className="p-2 rounded-lg hover:bg-black/5 md:hidden shrink-0"
+          aria-label="Открыть меню"
+        >
+          <Menu size={20} style={{ color: 'var(--text-normal)' }} />
+        </button>
+
+        <div className="min-w-0">
+          <h1 className="text-lg font-semibold truncate" style={{ color: 'var(--text-heading)' }}>
+            Dashboard
+          </h1>
+          <p className="text-xs truncate" style={{ color: 'var(--text-disabled)' }}>
+            Overview of your admin panel
+          </p>
+        </div>
       </div>
-      <div className="flex items-center gap-4">
-        <div className="relative">
+
+      <div className="flex items-center gap-2 md:gap-4 shrink-0">
+        {/* Поиск — прячем на мобилке, показываем на десктопе */}
+        <div className="relative hidden md:block">
           <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: 'var(--text-disabled)' }} />
           <input
             type="text"
@@ -54,10 +70,12 @@ export default function Header() {
             }}
           />
         </div>
+
         <button className="relative p-2 rounded-lg hover:bg-black/5 transition-colors">
           <Bell size={20} style={{ color: 'var(--text-normal)' }} />
           <span className="absolute top-1 right-1 w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--functional-danger-normal)' }} />
         </button>
+
         <button
           onClick={exportCSV}
           className="text-sm px-4 py-2 rounded-lg font-medium transition-colors flex items-center gap-2 border-0 cursor-pointer"
@@ -69,7 +87,7 @@ export default function Header() {
           onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--functional-primary-normal)')}
         >
           <Download size={16} />
-          Export
+          <span className="hidden sm:inline">Export</span>
         </button>
       </div>
     </header>
